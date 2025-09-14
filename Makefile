@@ -24,15 +24,16 @@ TOUCH?=		touch
 #    and specify appropriate date directory.
 
 #FTP_HOST?=	ftp.NetBSD.org
-FTP_HOST=	ftp7.jp.NetBSD.org
+#FTP_HOST=	ftp7.jp.NetBSD.org
 #FTP_HOST=	cdn.NetBSD.org
+FTP_HOST=	nycdn.NetBSD.org
 
-RELEASE=9.3
-RELEASE_DATE=	20220923
-#DAILY_DIR?=	202209212340Z
-#FTP_DIR?=	pub/NetBSD-daily/HEAD/${DAILY_DIR}
+RELEASE=	11.99.2
+RELEASE_DATE=	20220914
+DAILY_DIR?=	20250914002949Z
+FTP_DIR?=	pub/NetBSD-daily/HEAD/${DAILY_DIR}
 #FTP_DIR?=	pub/NetBSD-daily/netbsd-9/${DAILY_DIR}
-FTP_DIR?=	pub/NetBSD/NetBSD-${RELEASE}
+#FTP_DIR?=	pub/NetBSD/NetBSD-${RELEASE}
 
 WGET_URL?=	ftp://${FTP_HOST}/${FTP_DIR}
 # adjuct NCUTDIR by FTP_DIR where you'll get files
@@ -52,7 +53,7 @@ RSYNC_DIR?=	${RSYNC_PREFIX}NetBSD/NetBSD-${RELEASE}
 RSYNC_URL?=	rsync://${RSYNC_HOST}/${RSYNC_DIR}
 
 DOWNLOADDIR=	download
-SOURCESETSDIR=	${DOWNLOADDIR}/source/sets
+SOURCESETSDIR=	${DOWNLOADDIR}/${DAILY_DIR}/source/sets
 GNUSRCSETS=	${SOURCESETSDIR}/gnusrc.tgz
 SHARESRCSETS=	${SOURCESETSDIR}/sharesrc.tgz
 SRCSETS=	${SOURCESETSDIR}/src.tgz
@@ -106,9 +107,9 @@ build_cobalt_tools:
 	(cd usr/src; \
 	   tooldir.cobalt/bin/nbmake-cobalt do-distrib-dirs)
 	(cd usr/src/destdir.cobalt; \
-	    ${TAR} -zxf ../../../${DOWNLOADDIR}/cobalt/binary/sets/base.tgz)
+	    ${TAR} -zxf ../../../${DOWNLOADDIR}/${DAILY_DIR}/cobalt/binary/sets/base.tgz)
 	(cd usr/src/destdir.cobalt; \
-	    ${TAR} -zxf ../../../${DOWNLOADDIR}/cobalt/binary/sets/comp.tgz)
+	    ${TAR} -zxf ../../../${DOWNLOADDIR}/${DAILY_DIR}/cobalt/binary/sets/comp.tgz)
 
 
 DONE_PANELD=	.done_paneld
@@ -142,8 +143,8 @@ RESTORECD_ISO=	cd.tmp/restorecd.iso
 restorecd: ${RESTORECD_ISO}
 
 ${RESTORECD_ISO}: ${DONE_PANELD} ${DONE_COBALT_TOOLS}
-	${SH} restorecd server=`pwd`/${DOWNLOADDIR} \
-               client=`pwd`/${DOWNLOADDIR} \
+	${SH} restorecd server=`pwd`/${DOWNLOADDIR}/${DAILY_DIR} \
+               client=`pwd`/${DOWNLOADDIR}/${DAILY_DIR} \
                source=`pwd`/usr/src  \
                tooldir=`pwd`/usr/src/tooldir.cobalt media=cd -v
 
@@ -152,8 +153,8 @@ RESTOREUSB_IMG=	usb.tmp/restoreusb.img
 restoreusb: ${RESTOREUSB_IMG}
 
 ${RESTOREUSB_IMG}: ${DONE_PANELD} ${DONE_COBALT_TOOLS}
-	${SH} restorecd server=`pwd`/${DOWNLOADDIR} \
-               client=`pwd`/${DOWNLOADDIR} \
+	${SH} restorecd server=`pwd`/${DOWNLOADDIR}/${DAILY_DIR} \
+               client=`pwd`/${DOWNLOADDIR}/${DAILY_DIR} \
                source=`pwd`/usr/src  \
                tooldir=`pwd`/usr/src/tooldir.cobalt media=usb -v
 
